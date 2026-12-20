@@ -1,37 +1,19 @@
 const dialog = document.querySelector("#viewer");
 const video = dialog.querySelector("video");
-const frame = dialog.querySelector("iframe");
-const swap = dialog.querySelector("#switch-view");
 const back = document.querySelector(".back");
 const transcript = document.querySelector("#how details");
 
-function show(mode) {
-  const live = mode === "try";
-  if (!dialog.open) dialog.showModal();
-  dialog.classList.toggle("live", live);
-  dialog.querySelector("h2").textContent = live ? "Slate · Try the board" : "Slate · Classroom demo";
-  swap.textContent = live ? "Watch Demo" : "Try Demo";
-  document.querySelector("#recording").hidden = live;
-  frame.hidden = !live;
-  if (live) {
-    video.pause();
-    if (!frame.hasAttribute("src")) frame.src = "demo/";
-  } else {
-    // Some phones require a second tap on the native play control.
-    video.play().catch(() => {});
-  }
-}
-
 if (typeof dialog.showModal === "function") {
-  for (const link of document.querySelectorAll("[data-open]")) {
+  for (const link of document.querySelectorAll('[data-open="watch"]')) {
     link.addEventListener("click", event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      show(link.dataset.open);
+      dialog.showModal();
+      // Some phones require a second tap on the native play control.
+      video.play().catch(() => {});
     });
   }
 }
-swap.addEventListener("click", () => show(frame.hidden ? "try" : "watch"));
 document.querySelector("#close-view").addEventListener("click", () => dialog.close());
 dialog.addEventListener("close", () => video.pause());
 dialog.addEventListener("click", event => {
@@ -46,10 +28,6 @@ for (const link of document.querySelectorAll('a[href="#how"]')) {
   });
 }
 if (location.hash === "#how") transcript.open = true;
-window.addEventListener("message", event => {
-  if (event.origin === location.origin && event.source === frame.contentWindow &&
-      event.data === "close-board" && dialog.open) dialog.close();
-});
 
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 let scheduled = false;

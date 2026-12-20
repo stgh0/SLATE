@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Slate · An offline maths board for teachers</title>
-  <meta name="description" content="Try a handwritten equation, plot its graph and download a PDF. See how Slate works offline in a classroom and shares notes over local Wi-Fi.">
+  <meta name="description" content="Watch Slate solve a handwritten equation, plot a graph and share PDF notes over local Wi-Fi. See how teachers can use the board offline.">
   <meta name="theme-color" content="#091413">
   <link rel="icon" href="assets/slate.svg">
   <link rel="preload" href="assets/figtree.woff2" as="font" type="font/woff2" crossorigin>
@@ -37,7 +37,6 @@
           </div>
           <div><h2>Explore</h2>
             <ul>
-              <li><a href="demo/" data-open="try">Try Demo <span aria-hidden="true">↗</span></a></li>
               <li><a href="assets/lesson.mp4" data-open="watch">Watch Demo <svg viewBox="0 0 12 12" aria-hidden="true" width="11" height="11"><path fill="currentColor" d="M2 1v10l9-5z"/></svg></a></li>
               <li><a href="#how">How It Works</a></li>
               <li><a href="#about">About Slate</a></li>
@@ -72,7 +71,6 @@
         <h2>About Slate</h2>
         <p>Slate grew out of Mini-Board, a classroom project for teachers using projectors, tablets and Android boards.</p>
         <p>The classroom app reads pen strokes on the teacher’s device. A lesson can continue even when the internet drops.</p>
-        <a href="demo/" data-open="try">Try Demo <span aria-hidden="true">↗</span></a>
       </div>
       <div id="how">
         <a class="poster" href="assets/lesson.mp4" data-open="watch">
@@ -135,15 +133,13 @@
     <section class="sec" id="start">
       <div>
         <h2>Getting started</h2>
-        <p>Try linear and quadratic equations in your browser. Your writing stays in this tab until you leave.</p>
-        <p>This demo matches simple pen shapes. The classroom app uses a more capable handwriting model.</p>
-        <a href="demo/" data-open="try">Try Demo <span aria-hidden="true">↗</span></a>
+        <p>Follow the example from the <a href="assets/lesson.mp4" data-open="watch">50-second recording</a> in the Slate classroom app. The Android build is currently in testing.</p>
       </div>
       <ul class="rows">
-        <li><b>First equation</b><span>Press Solve on the sample. Switch to Graph to see where the curve crosses the axis. Change the numbers and try again.</span></li>
-        <li><b>Your handwriting</b><span>Clear the board and write a single line with gaps between symbols. Choose Read ink and correct any misread characters. Tap Neaten to replace your writing. You can also type directly.</span></li>
-        <li><b>Save your work</b><span>Download a PDF before you leave. Slides, autosave, step checking and live QR sharing are in the classroom app.</span></li>
-        <li id="requirements"><b>System requirements</b><span>Use a current browser with a mouse, touchscreen or stylus for this demo. The Android test build needs Android 8 or later and a recent System WebView with WebAssembly SIMD support.</span></li>
+        <li><b>First equation</b><span>Write x² − 4 = 0. Choose Select, circle the equation and tap Read equation. Correct any misread symbols, then tap Solve.</span></li>
+        <li><b>Check the roots</b><span>On a new slide, write y = x² − 4. Read the equation and tap Plot graph. The curve crosses the x-axis at −2 and 2.</span></li>
+        <li><b>Share the lesson</b><span>Choose Board → Export PDF &amp; share. Preview both slides and the graph, then download the PDF or <a href="#share">share it by QR</a>.</span></li>
+        <li id="requirements"><b>System requirements</b><span>The Android test build needs Android 8 or later and a recent System WebView with WebAssembly SIMD support.</span></li>
       </ul>
     </section>
 
@@ -176,8 +172,7 @@
 
   <dialog id="viewer" aria-labelledby="viewer-title">
     <header>
-      <h2 id="viewer-title">Slate</h2>
-      <button id="switch-view" type="button"></button>
+      <h2 id="viewer-title">Slate · Classroom demo</h2>
       <button id="close-view" type="button" aria-label="Close demo">
         <svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5L19 19M5 19L19 5"/></svg>
       </button>
@@ -190,7 +185,6 @@
       </video>
       <p>Classroom app recording · The QR code has expired. <a href="#how">Read transcript</a></p>
     </div>
-    <iframe title="Interactive Slate maths board" hidden></iframe>
   </dialog>
 </body>
 </html>

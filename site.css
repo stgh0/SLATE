@@ -34,7 +34,6 @@ nav h2{font-size:14px;line-height:1.3;font-weight:650;color:white;margin:0 0 15p
 nav ul{list-style:none;padding:0;display:grid;gap:10px;font-size:14px}
 nav a{display:inline-flex;align-items:center;gap:6px;min-height:24px}
 nav [data-open]{font-weight:650;color:white}
-nav [data-open] span{font:17px/1 system-ui}
 .legal{margin-top:clamp(32px,6vh,64px);padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:white}
 main{padding-bottom:72px}
 .sec{width:min(1160px,100% - 64px);margin-inline:auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr);gap:clamp(32px,6vw,100px);padding:72px 0;border-top:1px solid var(--line)}
@@ -45,7 +44,6 @@ main{padding-bottom:72px}
 .sec img{display:block;width:100%;height:auto;border-radius:8px}
 .sec>div:first-child img{margin-top:26px}
 .sec a:not(.poster),#recording a{text-decoration:underline;text-underline-offset:4px;color:white}
-.sec>div>a[data-open]:not(.poster){display:inline-block;margin-top:18px}
 .rows,.steps{list-style:none;padding:0;border-top:1px solid var(--line);align-self:start}
 .rows li,.steps li{display:flex;gap:24px;padding:18px 0;border-bottom:1px solid var(--line);color:#ced7db}
 .rows b{flex:0 0 clamp(128px,14vw,178px)}
@@ -71,9 +69,6 @@ dialog video{width:100%;height:auto;display:block;background:#031511}
 dialog video::cue{font-family:Figtree,sans-serif;font-size:85%;background:rgba(0,0,0,.82);color:#fff}
 #recording p{padding:12px 20px;color:#c4d7d3;font-size:13px}
 #recording a{margin-left:8px;white-space:nowrap}
-dialog.live[open]{display:flex;flex-direction:column}
-dialog.live{width:min(1220px,96vw);height:min(830px,94dvh)}
-dialog iframe{width:100%;display:block;flex:1;min-height:0;border:0;background:#f6f8fa}
 @media(max-width:1030px){
  .top{gap:30px}
  nav{gap:22px}
@@ -97,7 +92,6 @@ dialog iframe{width:100%;display:block;flex:1;min-height:0;border:0;background:#
  .rows b{flex-basis:31%}
  .rows li,.steps li{gap:16px;padding:14px 0}
  dialog{width:96vw}
- dialog.live{width:100vw;height:100dvh;max-height:100dvh;border:0;border-radius:0}
  dialog header{min-height:48px;padding:4px 6px 4px 14px;gap:2px}
  dialog h2{font-size:15px}
  dialog button{font-size:13px}
@@ -105,7 +99,6 @@ dialog iframe{width:100%;display:block;flex:1;min-height:0;border:0;background:#
 }
 @media(max-height:480px) and (orientation:landscape){
  dialog{width:min(96vw,calc((98dvh - 48px) * 1.7778));max-height:100dvh}
- dialog.live{height:100dvh;width:100vw;max-height:100dvh;border:0;border-radius:0}
  dialog header{min-height:40px;padding:0 4px 0 12px}
  #recording p{display:none}
 }
