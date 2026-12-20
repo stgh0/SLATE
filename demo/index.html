@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#033f35">
+  <title>Try the board · Slate</title>
+  <link rel="icon" href="../assets/slate.svg">
+  <link rel="stylesheet" href="../demo/board.css">
+  <script type="module" src="../demo/board.js"></script>
+</head>
+<body>
+  <div class="standalone">
+    <a href="../"><img src="../assets/slate.svg" width="26" height="26" alt="">Slate</a>
+    <a href="../">← Back to site</a>
+  </div>
+  <noscript>Enable JavaScript to try the board, or <a href="../assets/lesson.mp4">watch the recording</a>.</noscript>
+  <main inert>
+    <section id="stage" aria-label="Writing board" data-theme="green">
+      <div class="paper">
+        <canvas id="ink" aria-label="Write one equation using the pen, or type it below"></canvas>
+        <div class="blank" hidden>Write here</div>
+        <div class="written" hidden></div>
+        <output id="result" hidden></output>
+      </div>
+      <figure id="plot" hidden>
+        <figcaption>
+          <span id="function"></span>
+          <button title="Zoom out" aria-label="Zoom out" id="zoom-out">−</button>
+          <button title="Zoom in" aria-label="Zoom in" id="zoom-in">+</button>
+          <button title="Close graph" aria-label="Close graph" id="hide-plot">×</button>
+        </figcaption>
+        <canvas id="graph" role="img" aria-label="Graph of the equation"></canvas>
+      </figure>
+      <aside aria-label="Board tools">
+        <button id="pen" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 21l1-5L17 3q1-1 2 0l2 2q1 1 0 2L8 20zM4 16l4 4M15 5l4 4"/></svg>Pen</button>
+        <button id="erase" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 20l-5-5L15 2l7 7-11 11H7Zm-1-9 7 7m-6 2h15"/></svg>Erase</button>
+        <button id="undo"><svg viewBox="0 0 24 24"><path d="m9 4-6 6 6 6M3 10h11a6 6 0 1 1 0 12h-3"/></svg>Undo</button>
+        <button id="clear"><svg viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4 0v-7"/></svg>Clear</button>
+        <hr>
+        <button id="board" aria-expanded="false" aria-controls="colours"><svg viewBox="0 0 24 24"><path d="M3 4h18v13H3zM8 22l4-5 4 5"/></svg>Board</button>
+      </aside>
+      <div id="colours" hidden>
+        <button data-colour="white" aria-pressed="false">White</button>
+        <button data-colour="green" aria-pressed="true">Green</button>
+        <button data-colour="black" aria-pressed="false">Black</button>
+        <label><input type="checkbox" id="grid" checked> Grid</label>
+      </div>
+    </section>
+    <section class="controls" aria-label="Equation controls">
+      <div class="help">
+        <span role="status" id="hint">Loading the board…</span>
+        <button id="neaten" hidden>Neaten</button>
+        <select id="examples" aria-label="Load an example">
+          <option value="" disabled selected>Examples</option>
+        </select>
+      </div>
+      <div class="actions">
+        <input id="expression" type="text" aria-label="Equation" maxlength="80" placeholder="Type an equation, e.g. x + 5 = 1" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button id="read" title="Read handwritten symbols">Read ink</button>
+        <button id="solve">Solve</button>
+        <button id="show-plot" aria-pressed="false">Graph</button>
+        <button id="export"><svg viewBox="0 0 24 24"><path d="M12 3v12l-5-5m5 5 5-5M4 15v6h16v-6"/></svg>Download PDF</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

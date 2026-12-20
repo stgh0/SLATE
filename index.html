@@ -1,186 +1,196 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Slate: write the math, the board solves it</title>
-<meta name="description" content="A digital classroom board for teachers. Write an equation by hand, get the steps and the graph, and share notes with a QR code.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--blue:#0f2fb5;--blue-deep:#0b2394;--text:#dbe3ff;--line:rgba(255,255,255,.28)}
-*{box-sizing:border-box;margin:0}
-html,body{height:100%}
-body{font:400 15px/1.6 "Figtree",system-ui,sans-serif;color:var(--text);background:var(--blue)}
-a{color:inherit;text-decoration:none}
-a:hover{color:#fff}
-:focus-visible{outline:2px solid #fff;outline-offset:3px}
-
-.page{position:relative;min-height:100vh;background:#000}
-
-/* Painting. Save your image as assets/background.jpg to replace the placeholder. */
-.painting{position:absolute;inset:0;
-  background-image:
-    url("assets/background.jpg"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400' preserveAspectRatio='none'%3E%3Cpath d='M0 150 L180 90 L300 140 L470 70 L640 140 L900 100 L1200 150 V400 H0Z' fill='%23455ea8'/%3E%3Crect y='170' width='1200' height='50' fill='%231a3fb0'/%3E%3Cpath d='M0 220 Q300 190 600 230 T1200 215 V400 H0Z' fill='%23857a4a'/%3E%3Cpath d='M0 290 Q350 250 700 300 T1200 280 V400 H0Z' fill='%23b49a5b'/%3E%3Cpath d='M0 350 Q400 320 800 355 T1200 340 V400 H0Z' fill='%23d3bd7c'/%3E%3C/svg%3E");
-  background-size:cover,100% 62%;
-  background-position:center;
-  background-repeat:no-repeat}
-.painting::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.3) 36%,rgba(0,0,0,0) 60%),
-             linear-gradient(0deg,#000 0%,rgba(0,0,0,0) 30%)}
-
-.content{position:relative;z-index:1;width:100%;padding:34px 24px 64px;text-shadow:0 1px 12px rgba(0,0,0,.45)}
-.top{display:flex;justify-content:space-between;gap:48px;flex-wrap:wrap}
-.logo{display:inline-flex;align-items:center;gap:10px;font:700 22px "Figtree",sans-serif;color:#fff}
-.logo svg{width:30px;height:30px}
-.about p{margin:18px 0 22px;max-width:30ch;font-size:15px}
-.social{display:flex;gap:18px}
-.social a{display:block;width:18px;height:18px;color:#fff}
-.social svg{width:100%;height:100%}
-nav{display:flex;gap:56px}
-nav h2{font:600 14px "Figtree",sans-serif;color:#fff;margin-bottom:16px}
-nav ul{list-style:none;padding:0;display:grid;gap:11px;font-size:14px}
-.legal{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:#fff}
-
-/* grain */
-body::before,body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none}
-body::before{background-position:0 calc(var(--gy,0) * -1px);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.6 0 0 0 1.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.30}
-body::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.6 0 0 0 -0.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.17;background-position:97px calc(41px - var(--gy,0) * 1.25px)}
-
-/* sections */
-main{background:#000;padding-bottom:96px}
-.sec{width:min(1180px,100% - 56px);margin-inline:auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr);gap:48px;padding:64px 0;border-top:1px solid var(--line)}
-.sec:first-child{border-top:0}
-.sec h2{font:700 clamp(26px,3vw,36px)/1.1 "Figtree",sans-serif;color:#fff;letter-spacing:-.01em}
-.sec .lead{margin-top:14px;max-width:34ch}
-.rows,.steps{list-style:none;padding:0;border-top:1px solid var(--line)}
-.rows li,.steps li{display:flex;gap:24px;padding:14px 0;border-bottom:1px solid var(--line)}
-.rows b{flex:0 0 160px;color:#fff;font-weight:600}
-.rows+.rows{margin-top:32px}
-.steps{counter-reset:s}
-.steps li{counter-increment:s;gap:18px}
-.steps li::before{content:counter(s);flex:0 0 28px;height:28px;border-radius:50%;background:#fff;color:var(--blue);font-weight:700;font-size:14px;display:grid;place-items:center}
-.steps b{color:#fff;font-weight:600}
-.note{margin-top:18px;font-size:14px}
-
-@media (max-width:720px){
-  .sec{grid-template-columns:1fr;gap:24px;padding:44px 0}
-  .rows b{flex-basis:110px}
-  nav{display:grid;grid-template-columns:1fr 1fr;gap:28px 24px;width:100%}
-  .legal{margin-top:40px}
-  .painting::after{background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.45) 80%,rgba(0,0,0,.2) 100%)}
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slate · An offline maths board for teachers</title>
+  <meta name="description" content="Try a handwritten equation, plot its graph and download a PDF. See how Slate works offline in a classroom and shares notes over local Wi-Fi.">
+  <meta name="theme-color" content="#091413">
+  <link rel="icon" href="assets/slate.svg">
+  <link rel="preload" href="assets/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
 </head>
 <body>
-<div class="page">
-  <div class="painting" aria-hidden="true"></div>
-  <div class="content">
-    <div class="top">
-      <div class="about">
-        <a class="logo" href="#" aria-label="Slate home">
-          <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#fff"/><path d="M8 22 L14 10 L18 18 L21 13 L24 22" fill="none" stroke="#0f2fb5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Slate
-        </a>
-        <p>Slate keeps your class on the same page: write an equation by hand, get the steps and graph, and share notes with a QR code.</p>
-        <div class="social">
+  <header class="page" id="home">
+    <div class="painting" aria-hidden="true"></div>
+    <div class="content">
+      <div class="top">
+        <div class="about">
+          <h1><a class="logo" href="#home" aria-label="Slate home"><img src="assets/slate.svg" width="30" height="30" alt="">Slate</a></h1>
+          <p>An offline maths board for teachers. Write an equation by hand, plot its graph and share the lesson with one QR code.</p>
+          <div class="social">
           <a href="https://github.com/stgh0" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.200 19.500c.5.100.7-.2.7-.5v-1.800c-2.800.6-3.400-1.300-3.400-1.300-.5-1.200-1.100-1.500-1.100-1.500-.9-.6.100-.6.100-.6 1 .1 1.500 1 1.500 1 .9 1.500 2.400 1.100 2.900.8.1-.7.4-1.100.7-1.400-2.200-.3-4.600-1.100-4.600-5 0-1.100.4-2 1-2.700-.1-.3-.4-1.300.1-2.700 0 0 .8-.3 2.800 1a9.600 9.600 0 0 1 5 0c1.900-1.300 2.800-1 2.800-1 .5 1.400.2 2.400.1 2.700.6.700 1 1.600 1 2.700 0 3.900-2.400 4.700-4.600 5 .4.300.7.900.7 1.800v2.700c0 .3.200.6.700.5A10 10 0 0 0 12 2z"/></svg></a>
           <a href="https://www.linkedin.com/in/stgh" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4v11H4zM6 3.5a2.3 2.3 0 1 1 0 4.600 2.3 2.3 0 0 1 0-4.600zM10 9h3.800v1.600c.6-1 1.900-1.900 3.800-1.900 3.500 0 4.400 2.200 4.400 5.300V20h-4v-5.200c0-1.300-.1-2.800-1.900-2.800s-2.100 1.300-2.100 2.700V20h-4z"/></svg></a>
           <a href="https://stgh.vercel.app/" target="_blank" rel="noopener" aria-label="Personal website"><svg viewBox="0 0 32 32" role="img" aria-hidden="true"><rect x="1.500" y="1.500" width="29" height="29" rx="7" fill="none" stroke="currentColor" stroke-width="2.600"/><path d="M21.500 9.500C18.500 6.800 11.500 8 12 12.200c.4 3.200 8.800 2.500 8.600 7.400-.2 4.600-8.200 5.200-11.100 2" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.500 22.500v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
         </div>
+        <nav aria-label="Slate">
+          <div><h2>Product</h2>
+            <ul>
+              <li><a href="#board">Interactive Board</a></li>
+              <li><a href="#solver">Equation Solver</a></li>
+              <li><a href="#graph">Graph Plotter</a></li>
+              <li><a href="#check">Mistake Finder</a></li>
+              <li><a href="#pdf">PDF &amp; QR Sharing</a></li>
+            </ul>
+          </div>
+          <div><h2>Explore</h2>
+            <ul>
+              <li><a href="demo/" data-open="try">Try Demo <span aria-hidden="true">↗</span></a></li>
+              <li><a href="assets/lesson.mp4" data-open="watch">Watch Demo <svg viewBox="0 0 12 12" aria-hidden="true" width="11" height="11"><path fill="currentColor" d="M2 1v10l9-5z"/></svg></a></li>
+              <li><a href="#how">How It Works</a></li>
+              <li><a href="#about">About Slate</a></li>
+              <li><a href="#roadmap">Roadmap</a></li>
+            </ul>
+          </div>
+          <div><h2>Resources</h2>
+            <ul>
+              <li><a href="#start">Getting Started</a></li>
+              <li><a href="#guide">Teacher Guide</a></li>
+              <li><a href="#requirements">System Requirements</a></li>
+              <li><a href="#releases">Release Notes</a></li>
+            </ul>
+          </div>
+          <div><h2>Community</h2>
+            <ul>
+              <li><a href="https://github.com/stgh0/SLATE">GitHub</a></li>
+              <li><a href="https://github.com/stgh0/SLATE/issues/new">Give Feedback</a></li>
+              <li><a href="https://stgh.vercel.app/">Meet the Developer</a></li>
+              <li><a href="https://www.linkedin.com/in/stgh">Contact</a></li>
+            </ul>
+          </div>
+        </nav>
       </div>
-      <nav aria-label="Footer">
-        <div><h2>Product</h2><ul><li><a href="#">Interactive Board</a></li><li><a href="#">Equation Solver</a></li><li><a href="#pdf">PDF &amp; QR Sharing</a></li></ul></div>
-        <div><h2>Project</h2><ul><li><a href="#">About Slate</a></li><li><a href="#roadmap">Roadmap</a></li><li><a href="https://stgh.vercel.app/" target="_blank" rel="noopener">Meet the Developer</a></li></ul></div>
-        <div><h2>Resources</h2><ul><li><a href="#">Getting Started</a></li><li><a href="#">Documentation</a></li><li><a href="#">Teacher Guide</a></li></ul></div>
-        <div><h2>Community</h2><ul><li><a href="https://github.com/stgh0" target="_blank" rel="noopener">GitHub</a></li><li><a href="#">Give Feedback</a></li><li><a href="#">Contact</a></li></ul></div>
-      </nav>
+      <div class="legal"><span>Designed by stgh</span><span>Made for teachers and students</span></div>
     </div>
-    <div class="legal"><span>Designed by stgh</span><span>Made for teachers and students</span></div>
-  </div>
-</div>
+  </header>
 
-<main>
-  <section class="sec" id="pdf">
-    <div>
-      <h2>Export PDFs offline</h2>
-      <p class="lead">Generated on the teacher's device, so nothing needs downloading mid-lecture. Handwriting stays vector, so students can zoom in without losing clarity.</p>
-    </div>
-    <div>
+  <main>
+    <section class="sec" id="about">
+      <div>
+        <h2>About Slate</h2>
+        <p>Slate grew out of Mini-Board, a classroom project for teachers using projectors, tablets and Android boards.</p>
+        <p>The classroom app reads pen strokes on the teacher’s device. A lesson can continue even when the internet drops.</p>
+        <a href="demo/" data-open="try">Try Demo <span aria-hidden="true">↗</span></a>
+      </div>
+      <div id="how">
+        <a class="poster" href="assets/lesson.mp4" data-open="watch">
+          <img loading="lazy" width="1280" height="720" src="assets/lesson.webp" alt="The classroom board showing a parabola and its equation">
+          <span><svg viewBox="0 0 12 12" aria-hidden="true" width="11" height="11"><path fill="currentColor" d="M2 1v10l9-5z"/></svg> &nbsp; Watch Demo &nbsp; · &nbsp; 0:50</span>
+        </a>
+        <details>
+          <summary>How it works · video transcript</summary>
+          <p>On a green board, the teacher writes x² − 4 = 0, circles the ink and chooses <b>Read equation</b>. After checking the transcription, the teacher taps <b>Solve</b> and puts both roots, 2 and −2, on the board.</p>
+          <p>On the next slide, the teacher writes y = x² − 4, plots it and replaces the ink with typeset maths. The graph crosses the x-axis at the two roots.</p>
+          <p>The teacher previews two slides and a graph page, starts a temporary QR share, then stops it. The code in the recording has expired.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="sec" id="guide">
+      <div>
+        <h2>Teacher guide</h2>
+        <p>Use the full classroom app to keep your original writing beside the answer, or replace it with a typeset equation.</p>
+        <img loading="lazy" width="1280" height="720" src="assets/equation.webp" alt="Selected handwriting with the two solutions below the editable reading">
+      </div>
       <ul class="rows">
-        <li><b>Lecture name</b><span>Custom title</span></li>
-        <li><b>Pages</b><span>Current slide or all slides</span></li>
-        <li><b>Background</b><span>Original or white</span></li>
-        <li><b>Grid</b><span>Include or remove</span></li>
-        <li><b>Orientation</b><span>Portrait or landscape</span></li>
-        <li><b>Output</b><span>Save PDF or share via QR</span></li>
+        <li id="board"><b>Interactive board</b><span>Choose a white, green or black board. Use the pen, eraser, grid, pan and zoom controls. Add a slide when you run out of room.</span></li>
+        <li id="solver"><b>Equation solver</b><span>Choose Select, circle one equation and tap Read equation. Check the signs and exponents before tapping Solve. Add the answer to the slide.</span></li>
+        <li id="graph"><b>Graph plotter</b><span>Read or type a function such as y = x² − 4. Tap Plot graph, move the window beside your work and zoom in on its roots.</span></li>
+        <li id="check"><b>Mistake finder</b><span>Circle the steps of one problem and choose Check work. Slate can flag arithmetic errors and changes to the solution of a linear equation in one variable. Other steps may be left unchecked.</span></li>
+        <li><b>Keep your lesson</b><span>Autosave reopens the lesson on this device. Use Board → Save a copy for an editable backup before switching devices.</span></li>
       </ul>
+    </section>
+
+    <section class="sec" id="pdf">
+      <div>
+        <h2>Export PDFs offline</h2>
+        <p>Choose <b>Board → Export PDF &amp; share</b> in the classroom app. The PDF is made on your device. Handwritten strokes stay sharp when students zoom in.</p>
+        <img loading="lazy" width="1280" height="720" src="assets/pdf.webp" alt="Classroom app showing an A4 preview and page settings">
+      </div>
       <ul class="rows">
-        <li><b>Student mode</b><span>White background, clean equations, no grid. Ready to print.</span></li>
-        <li><b>Board mode</b><span>Keeps the green or black classroom board look.</span></li>
+        <li><b>Lesson title</b><span>Name the file so students can find it later.</span></li>
+        <li><b>Pages</b><span>Export the current slide or all slides. Include an open graph as a separate page.</span></li>
+        <li><b>Print settings</b><span>Use white paper or keep the board colours. Choose portrait or landscape, with or without a grid.</span></li>
+        <li><b>Preview</b><span>Flip through the pages, then choose Download PDF or Share by QR.</span></li>
       </ul>
-    </div>
-  </section>
+    </section>
 
-  <section class="sec" id="share">
-    <div>
-      <h2>Share notes by QR, no internet needed</h2>
-      <p class="lead">Students only need a local connection to the board, like classroom Wi-Fi or a hotspot.</p>
-    </div>
-    <div>
-      <ol class="steps">
-        <li><span><b>Tap Share notes.</b> Slate generates the PDF on the teacher's device.</span></li>
-        <li><span><b>Show the QR code.</b> It holds a temporary address on the classroom network.</span></li>
-        <li><span><b>Students scan.</b> The PDF opens in their phone browser. No app, no login.</span></li>
-      </ol>
-      <p class="note">No cloud storage, no external API, no server costs. With no shared network at all, QR download isn't possible.</p>
-    </div>
-  </section>
+    <section class="sec" id="share">
+      <div>
+        <h2>Share notes by QR</h2>
+        <p>The classroom board and students’ phones need a shared network that allows devices to reach one another. Internet access is optional.</p>
+      </div>
+      <div>
+        <ol class="steps">
+          <li><span><b>Join the same Wi-Fi.</b> Keep the classroom app open and choose Share by QR.</span></li>
+          <li><span><b>Show the code.</b> Students scan it and tap Download PDF in their phone browser. Anyone on the network who can reach the link can download that PDF.</span></li>
+          <li><span><b>End the session.</b> Tap Stop sharing, or let the link expire after 15 minutes. Copies already downloaded stay on students’ devices.</span></li>
+        </ol>
+        <p id="controls">Regenerate QR disables the old link without restarting the timer. The counter measures downloads, so one student can count more than once.</p>
+      </div>
+    </section>
 
-  <section class="sec" id="controls">
-    <div>
-      <h2>Teacher controls</h2>
-      <p class="lead">The teacher decides what is shared and for how long.</p>
-    </div>
-    <div>
+    <section class="sec" id="start">
+      <div>
+        <h2>Getting started</h2>
+        <p>Try linear and quadratic equations in your browser. Your writing stays in this tab until you leave.</p>
+        <p>This demo matches simple pen shapes. The classroom app uses a more capable handwriting model.</p>
+        <a href="demo/" data-open="try">Try Demo <span aria-hidden="true">↗</span></a>
+      </div>
       <ul class="rows">
-        <li><b>Auto-expiry</b><span>Links stop working after 15 minutes</span></li>
-        <li><b>Stop sharing</b><span>Turn off downloads at any time</span></li>
-        <li><b>Download counter</b><span>See how many students downloaded</span></li>
-        <li><b>Regenerate QR</b><span>Invalidate the previous link</span></li>
-        <li><b>Restricted access</b><span>Students can only download the selected PDF</span></li>
-        <li><b>Cleanup</b><span>Shared files are removed after expiry</span></li>
+        <li><b>First equation</b><span>Press Solve on the sample. Switch to Graph to see where the curve crosses the axis. Change the numbers and try again.</span></li>
+        <li><b>Your handwriting</b><span>Clear the board and write a single line with gaps between symbols. Choose Read ink and correct any misread characters. Tap Neaten to replace your writing. You can also type directly.</span></li>
+        <li><b>Save your work</b><span>Download a PDF before you leave. Slides, autosave, step checking and live QR sharing are in the classroom app.</span></li>
+        <li id="requirements"><b>System requirements</b><span>Use a current browser with a mouse, touchscreen or stylus for this demo. The Android test build needs Android 8 or later and a recent System WebView with WebAssembly SIMD support.</span></li>
       </ul>
-      <p class="note">Copies already downloaded stay on students' phones.</p>
-    </div>
-  </section>
+    </section>
 
-  <section class="sec" id="roadmap">
-    <div>
-      <h2>Roadmap</h2>
-      <p class="lead">Planned, not released yet. PDF generation comes first, then sharing is built around it.</p>
+    <section class="sec" id="releases">
+      <div>
+        <h2>Release notes</h2>
+        <p>These milestones describe the classroom prototype. The Android build is in testing.</p>
+      </div>
+      <ul class="rows">
+        <li><b>1.9 · Android</b><span>A standalone app bundles the board and handwriting model. Tested on an Android 15 emulator without a separate Python installation.</span></li>
+        <li><b>1.8 · Recognition</b><span>Handwriting can be read in a browser worker on the device.</span></li>
+        <li><b>1.7 · Checking</b><span>Teachers can check arithmetic and compare linear equation steps.</span></li>
+        <li><b>1.6 · Class notes</b><span>Offline PDF export, graph pages and temporary Wi-Fi downloads with QR codes.</span></li>
+        <li><b>1.5 · Recovery</b><span>Automatic lesson recovery and editable board backups.</span></li>
+      </ul>
+    </section>
+    <section class="sec" id="roadmap">
+      <div>
+        <h2>Roadmap</h2>
+        <p>Next up is a classroom trial. <a href="https://github.com/stgh0/SLATE/issues/new">Give feedback ↗</a></p>
+      </div>
+      <ul class="rows">
+        <li><b>Field testing</b><span>Test the Android build on classroom hardware and check QR downloads from students’ phones with the internet off.</span></li>
+        <li><b>Handwriting</b><span>Collect and verify more examples from different writers to improve recognition.</span></li>
+        <li><b>Future work</b><span>Handwritten coding exercises, Hindi and Marathi support, and question generation are planned.</span></li>
+      </ul>
+    </section>
+  </main>
+  <a class="back" href="#home" aria-label="Back to navigation" hidden>↑ &nbsp; Menu</a>
+
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <header>
+      <h2 id="viewer-title">Slate</h2>
+      <button id="switch-view" type="button"></button>
+      <button id="close-view" type="button" aria-label="Close demo">
+        <svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5L19 19M5 19L19 5"/></svg>
+      </button>
+    </header>
+    <div id="recording">
+      <video controls playsinline preload="none" poster="assets/lesson.webp" width="1280" height="720" aria-label="A quadratic equation from handwriting to class notes">
+        <source src="assets/lesson.mp4" type="video/mp4">
+        <track kind="captions" label="English" src="assets/lesson.vtt" srclang="en" default>
+        <a href="assets/lesson.mp4">Open recording</a>
+      </video>
+      <p>Classroom app recording · The QR code has expired. <a href="#how">Read transcript</a></p>
     </div>
-    <ul class="rows">
-      <li><b>1.6.1</b><span>Offline PDF generation</span></li>
-      <li><b>1.6.2</b><span>PDF preview, page selection and print settings</span></li>
-      <li><b>1.6.3</b><span>Local file-sharing server</span></li>
-      <li><b>1.6.4</b><span>QR generation and student download page</span></li>
-      <li><b>1.6.5</b><span>Expiry, download counter and privacy controls</span></li>
-      <li><b>1.6.6</b><span>Testing on real phones with internet off</span></li>
-      <li><b>Later</b><span>Android smartboard version with its own built-in local server, no laptop needed</span></li>
-    </ul>
-  </section>
-</main>
-<script>
-(function(){
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  var root=document.documentElement,t=false;
-  function set(){root.style.setProperty("--gy",window.scrollY);t=false}
-  addEventListener("scroll",function(){if(!t){t=true;requestAnimationFrame(set)}},{passive:true});
-  set();
-})();
-</script>
+    <iframe title="Interactive Slate maths board" hidden></iframe>
+  </dialog>
 </body>
 </html>
