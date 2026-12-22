@@ -38,6 +38,7 @@
           <div><h2>Explore</h2>
             <ul>
               <li><a href="assets/lesson.mp4" data-open="watch">Watch Demo <svg viewBox="0 0 12 12" aria-hidden="true" width="11" height="11"><path fill="currentColor" d="M2 1v10l9-5z"/></svg></a></li>
+              <li><a href="assets/Slate-Beta.zip" download aria-label="Slate Beta Version, download ZIP" title="Download Slate Beta (ZIP) · Python 3.10+"><span>Slate Beta Version</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8m-3-3 3 3 3-3M2 10v3.5h12V10"/></svg></a></li>
               <li><a href="#how">How It Works</a></li>
               <li><a href="#about">About Slate</a></li>
               <li><a href="#roadmap">Roadmap</a></li>
@@ -95,7 +96,7 @@
       <ul class="rows">
         <li id="board"><b>Interactive board</b><span>Choose a white, green or black board. Use the pen, eraser, grid, pan and zoom controls. Add a slide when you run out of room.</span></li>
         <li id="solver"><b>Equation solver</b><span>Choose Select, circle one equation and tap Read equation. Check the signs and exponents before tapping Solve. Add the answer to the slide.</span></li>
-        <li id="graph"><b>Graph plotter</b><span>Read or type a function such as y = x² − 4. Tap Plot graph, move the window beside your work and zoom in on its roots.</span></li>
+        <li id="graph"><b>Graph plotter</b><span>Open Graph and choose Cartesian or Polar. Try y = x² − 4 or r = 4cos(3θ). Drag to pan and scroll to zoom.</span></li>
         <li id="check"><b>Mistake finder</b><span>Circle the steps of one problem and choose Check work. Slate can flag arithmetic errors and changes to the solution of a linear equation in one variable. Other steps may be left unchecked.</span></li>
         <li><b>Keep your lesson</b><span>Autosave reopens the lesson on this device. Use Board → Save a copy for an editable backup before switching devices.</span></li>
       </ul>
@@ -133,20 +134,20 @@
     <section class="sec" id="start">
       <div>
         <h2>Getting started</h2>
-        <p>Follow the example from the <a href="assets/lesson.mp4" data-open="watch">50-second recording</a> in the Slate classroom app. The Android build is currently in testing.</p>
+        <p><a href="assets/Slate-Beta.zip" download>Download Slate Beta (ZIP)</a> for noncommercial use. Extract the ZIP and run <code>python Slate.pyz</code> in the extracted folder. Keep the terminal open.</p>
       </div>
       <ul class="rows">
         <li><b>First equation</b><span>Write x² − 4 = 0. Choose Select, circle the equation and tap Read equation. Correct any misread symbols, then tap Solve.</span></li>
         <li><b>Check the roots</b><span>On a new slide, write y = x² − 4. Read the equation and tap Plot graph. The curve crosses the x-axis at −2 and 2.</span></li>
         <li><b>Share the lesson</b><span>Choose Board → Export PDF &amp; share. Preview both slides and the graph, then download the PDF or <a href="#share">share it by QR</a>.</span></li>
-        <li id="requirements"><b>System requirements</b><span>The Android test build needs Android 8 or later and a recent System WebView with WebAssembly SIMD support.</span></li>
+        <li id="requirements"><b>System requirements</b><span>Use Python 3.10 or later and a current version of Chrome or Edge. If the board doesn’t open automatically, visit <code>http://127.0.0.1:8031/</code> on the same computer.</span></li>
       </ul>
     </section>
 
     <section class="sec" id="releases">
       <div>
         <h2>Release notes</h2>
-        <p>These milestones describe the classroom prototype. The Android build is in testing.</p>
+        <p>The desktop beta reads handwriting offline with <a href="https://huggingface.co/wei2hu0/screen2tex-student">Screen2TeX Student</a> by Wei Zhuo, licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. The Android build is still in testing.</p>
       </div>
       <ul class="rows">
         <li><b>1.9 · Android</b><span>A standalone app bundles the board and handwriting model. Tested on an Android 15 emulator without a separate Python installation.</span></li>

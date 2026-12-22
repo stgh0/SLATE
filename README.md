@@ -12,4 +12,6 @@ Serve the repository root with a static web server. For example, with Node insta
 
 The navigation, teacher guide, transcript and release notes live in `index.html`. The video viewer uses `site.js` and `site.css`. [Figtree](assets/figtree-LICENSE.txt) is served locally under the SIL Open Font License.
 
-The classroom app, model weights and classroom samples are kept separate from this site.
+**Explore → Slate Beta Version** downloads [the noncommercial desktop beta](assets/Slate-Beta.zip). Extract it and run `python Slate.pyz` with Python 3.10 or later. Open http://127.0.0.1:8031/ in Chrome or Edge.
+
+The beta uses [Screen2TeX Student](https://huggingface.co/wei2hu0/screen2tex-student) by Wei Zhuo under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The ZIP includes the unmodified INT8 weights, vocabulary, model card and notices. It excludes private models, training data, classroom samples and cloud sync.
