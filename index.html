@@ -157,16 +157,31 @@
         <li><b>1.5 · Recovery</b><span>Automatic lesson recovery and editable board backups.</span></li>
       </ul>
     </section>
-    <section class="sec" id="roadmap">
+    <section class="sec" id="roadmap" aria-labelledby="roadmap-title">
       <div>
-        <h2>Roadmap</h2>
-        <p>Next up is a classroom trial. <a href="https://github.com/stgh0/SLATE/issues/new">Give feedback ↗</a></p>
+        <h2 id="roadmap-title">Roadmap</h2>
+        <p>Our first priority is more accurate handwriting recognition. The goal is to teach a full lesson from a classroom board, even without a laptop or internet access.</p>
+        <p><a href="https://github.com/stgh0/SLATE/issues/new">Tell us what would help in your classroom ↗</a></p>
       </div>
-      <ul class="rows">
-        <li><b>Field testing</b><span>Test the Android build on classroom hardware and check QR downloads from students’ phones with the internet off.</span></li>
-        <li><b>Handwriting</b><span>Collect and verify more examples from different writers to improve recognition.</span></li>
-        <li><b>Future work</b><span>Handwritten coding exercises, Hindi and Marathi support, and question generation are planned.</span></li>
-      </ul>
+      <div class="roadmap-groups">
+        <h3>Next up</h3>
+        <ul class="rows">
+          <li><b>Handwritten maths</b><span>Recognise small exponents and tell minus signs from fraction bars across more handwriting styles.</span></li>
+          <li><b>Checking steps</b><span>Explain the first mistake in a solution. For example, show where a minus sign went missing between two steps.</span></li>
+        </ul>
+        <h3>Classroom trials</h3>
+        <ul class="rows">
+          <li><b>Android boards</b><span>Test writing, solving and graphing directly on classroom touchscreens without installing Python.</span></li>
+          <li><b>Offline sharing</b><span>Check that a whole class can scan the same QR code and download notes over local Wi-Fi while the internet is off.</span></li>
+        </ul>
+        <h3>Ideas we’re exploring</h3>
+        <ul class="rows">
+          <li><b>Presentations</b><span>Open a slide deck directly, write over each slide and share the annotated lesson without converting it to PDF first.</span></li>
+          <li><b>Live coding</b><span>Turn handwritten code into editable text, run a short example and show its output beside the code.</span></li>
+          <li><b>Hindi and Marathi</b><span>Offer instructions and explanations in Hindi and Marathi alongside the maths.</span></li>
+          <li><b>Lesson questions</b><span>Turn an example from the board into a few questions you can edit before sharing with students.</span></li>
+        </ul>
+      </div>
     </section>
   </main>
   <a class="back" href="#home" aria-label="Back to navigation" hidden>↑ &nbsp; Menu</a>

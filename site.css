@@ -51,6 +51,11 @@ main{padding-bottom:72px}
 .rows b{flex:0 0 clamp(128px,14vw,178px)}
 .sec b{font-weight:600;color:white}
 .rows li:target b,#controls:target{color:#a8e8cd}
+.roadmap-groups h3{font-size:16px;font-weight:650;color:#a8e8cd;margin-bottom:12px}
+.roadmap-groups ul+h3{margin-top:32px}
+@media(max-width:500px),(min-width:721px) and (max-width:890px){
+ .roadmap-groups .rows li{display:grid;gap:5px}
+}
 .steps{counter-reset:s}
 .steps li{counter-increment:s;gap:18px}
 .steps li::before{content:counter(s);flex:0 0 26px;height:26px;border-radius:50%;background:white;color:var(--blue);font-weight:700;font-size:14px;display:grid;place-items:center}
